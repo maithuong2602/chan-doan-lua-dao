@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Công Cụ Chẩn Đoán Tin Nhắn Lừa Đảo — Hướng Dẫn STEM &amp; Bảng D2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Công Cụ Chẩn Đoán Tin Nhắn Lừa Đảo</h1>
+          <p class="brand-sub">THCS Lê Hồng Phong, P. Hải Châu, Đà Nẵng • 100% Scratch 3.0 + AI &amp; Bảng D2 • Chạy Offline</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="progress-pill" id="globalProgressPill" title="Tiến độ hoàn thành Checklist toàn dự án">
+          Tiến độ: <strong id="globalProgressText">0%</strong>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnExportState" title="Sao lưu tiến độ ra file JSON để chuyển máy qua USB">Sao lưu</button>
+        <label class="btn btn-sm" for="inputImportState" title="Khôi phục tiến độ từ file JSON đã sao lưu">Nạp lại</label>
+        <input type="file" id="inputImportState" accept=".json" hidden />
+        <button type="button" class="btn btn-sm" id="btnThemeToggle" aria-label="Đổi chế độ Sáng/Tối">Sáng / Tối</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 5-Tab Navigation -->
+  <nav class="tab-nav-wrap" aria-label="Điều hướng 5 phân hệ chính">
+    <div class="container tab-nav" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-1">
+        <span class="tab-num">1</span> Ý tưởng &amp; Thư viện
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-2">
+        <span class="tab-num">2</span> Lộ trình 11 Tuần
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-3">
+        <span class="tab-num">3</span> Lab ML4K &amp; 90 Câu
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-4">
+        <span class="tab-num">4</span> Scratch, Offline &amp; 5 HĐ
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-5">
+        <span class="tab-num">5</span> Đấu trường Bảng D2
+      </button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- ==================== TAB 1: Ý TƯỞNG & THƯ VIỆN ==================== -->
+    <section id="tab-1" class="tab-panel active" role="tabpanel">
+      <!-- Khối 0: Ý NGHĨA THỰC TIỄN CỦA DỰ ÁN (Công cụ kiểm tra tin nhắn thật — KHÔNG phải trò chơi vui!) -->
+      <div class="story-banner">
+        <div class="card-header" style="margin-bottom: 0.25rem;">
+          <div>
+            <h2 class="section-title">🛡️ Công Cụ Chẩn Đoán Tin Nhắn Lừa Đảo</h2>
+            <p class="section-desc">Ứng dụng <strong>100% Scratch 3.0 + AI</strong> giúp học sinh &amp; ông bà/cha mẹ <strong>copy–dán tin nhắn lạ (Zalo, SMS, Facebook) để quét dấu hiệu lừa đảo &amp; nghe giọng đọc hướng dẫn xử lý khẩn cấp</strong>.</p>
+          </div>
+          <span class="badge badge-primary">Ứng dụng AI &amp; Năng lực số</span>
+        </div>
+        <div class="story-grid">
+          <div class="story-step st-problem">
+            <div style="display:flex;align-items:center;gap:0.45rem;">
+              <span class="story-icon">🚨</span>
+              <span class="story-tag" style="color:var(--danger);">1. Bài toán thực tế nhức nhối</span>
+            </div>
+            <h3 style="font-size:0.95rem;margin:0;">Học sinh &amp; người lớn tuổi bị lừa mất tiền, mất nick mỗi ngày</h3>
+            <p>Khi nhận tin nhắn lạ đòi mã OTP, báo con cấp cứu hay tặng Robux/link bình chọn, học sinh và ông bà thường lúng túng không biết thật hay giả và <strong>không có công cụ miễn phí đọc cảnh báo kịp thời</strong>.</p>
+          </div>
+          <div class="story-step st-solution">
+            <div style="display:flex;align-items:center;gap:0.45rem;">
+              <span class="story-icon">🩺🤖</span>
+              <span class="story-tag" style="color:var(--primary);">2. Công cụ giải quyết ra sao?</span>
+            </div>
+            <h3 style="font-size:0.95rem;margin:0;">"Bác sĩ An ninh mạng" quét tin nhắn + 20 Hồ sơ Mẫu kiểm định</h3>
+            <p><strong>Dán tin nhắn thật vào phần mềm:</strong> AI chấm mức nguy hiểm (<code>0–100%</code>), <strong>chỉ rõ Dấu hiệu đỏ</strong> (đòi OTP/ép gấp/link giả), <strong>phát giọng đọc hướng dẫn xử lý</strong> (cho người già dễ nghe) + chốt chặn <code>&lt;60%</code>. <strong>20 Thẻ tái chế C01–C20</strong> là <em>20 bộ mẫu tình huống thật</em> để BGK test máy &amp; lớp học thực hành Offline!</p>
+          </div>
+          <div class="story-step st-impact">
+            <div style="display:flex;align-items:center;gap:0.45rem;">
+              <span class="story-icon">🌟</span>
+              <span class="story-tag" style="color:var(--safe);">3. Giá trị sử dụng thật ngoài đời</span>
+            </div>
+            <h3 style="font-size:0.95rem;margin:0;">Bảo vệ gia đình • Sàng lọc tức thì • Triển khai 0 đồng</h3>
+            <p>Dùng thật ở nhà kiểm tra tin nhắn cho ba mẹ/ông bà (kèm <strong>QR tra cứu cổng Cục A05</strong> trên nắp hộp), thực hành kỹ năng phòng vệ số ngay trong tiết SHL không cần mạng, đo tăng trưởng nhận thức thật trên 60–80 HS.</p>
+          </div>
+        </div>
+        <div class="real-preview-grid">
+          <!-- Trực quan thực tế 1: Màn hình ứng dụng thật trên Laptop & Điện thoại (PWA) -->
+          <div class="real-preview-panel">
+            <div class="real-preview-title">
+              <span>💻📱 Giao diện Chẩn đoán Thực tế (Laptop Scratch 3 + Web App Điện thoại V2.0)</span>
+              <span class="badge badge-danger">Ví dụ quét tin nhắn thật</span>
+            </div>
+            <div class="device-duo">
+              <div class="mock-window">
+                <div class="mock-topbar">
+                  <span>🛡️ Công Cụ Chẩn Đoán Tin Nhắn Lừa Đảo</span>
+                  <span>AI Online • V1.0 → V2.0</span>
+                </div>
+                <div class="mock-screen">
+                  <div class="mock-input-box">
+                    <div style="font-size:0.68rem;font-weight:800;color:var(--text-muted);margin-bottom:0.15rem;">TIN NHẮN DÁN TỪ ZALO / SMS (HOẶC MÃ THẺ C07):</div>
+                    "Khẩn cấp! Con bạn bị tai nạn cấp cứu, chuyển ngay 15 triệu để mổ gấp."
+                  </div>
+                  <div class="mock-verdict">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--danger);">
+                      <span>🔴 LỪA ĐẢO TÀI CHÍNH</span>
+                      <span>Độ tin cậy: 94%</span>
+                    </div>
+                    <div class="mock-bar-track"><div class="mock-bar-fill"></div></div>
+                    <div style="font-size:0.71rem;color:var(--text);"><strong>Dấu hiệu đỏ phát hiện (Explainable AI):</strong></div>
+                    <div class="redflag-row">
+                      <span class="redflag-chip">🚩 Ép khẩn cấp</span>
+                      <span class="redflag-chip">🚩 Đòi chuyển tiền ngay</span>
+                      <span class="redflag-chip">🚩 Gây hoang mang</span>
+                    </div>
+                  </div>
+                  <div class="mock-action-row">
+                    <span class="mock-btn-pill">🔊 Đọc cảnh báo (VN / EN)</span>
+                    <span class="mock-btn-pill safe">🛡️ Chốt chặn an toàn &lt;60%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-phone">
+                <div class="mock-phone-notch">📱 Bản Điện thoại (PWA • V2.0)</div>
+                <div class="mock-screen" style="gap:0.38rem;">
+                  <div style="font-size:0.7rem;font-weight:800;color:var(--primary);">Cài ra màn hình chính iPhone &amp; Android</div>
+                  <div class="mock-input-box" style="font-size:0.7rem;padding:0.35rem 0.45rem;">"Bấm link robux-free.xyz nhận 5.000 Robux!"</div>
+                  <div class="mock-verdict" style="padding:0.35rem 0.45rem;">
+                    <div style="font-size:0.7rem;font-weight:800;color:var(--danger);">⚠️ BẪY GAME–LINK (91%)</div>
+                    <div style="font-size:0.66rem;color:var(--text-muted);margin-top:0.15rem;">🚩 Đuôi .xyz lạ • Dụ quà miễn phí</div>
+                  </div>
+                  <div class="mock-btn-pill" style="text-align:center;">🔊 Nghe hướng dẫn xử lý</div>
+                  <div style="font-size:0.65rem;color:var(--safe);font-weight:700;text-align:center;">Offline 100% + Quét QR mở AI</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trực quan thực tế 2: Bản vẽ kỹ thuật Thẻ Mẫu 8x12cm + QR Cục A05 thật -->
+          <div class="real-preview-panel">
+            <div class="real-preview-title">
+              <span>🗂️ Bản vẽ Kỹ thuật Bộ 20 Thẻ Mẫu (C01–C20) &amp; Mã QR Thật</span>
+              <span class="badge badge-warn">8 × 12 cm • ~20.000đ</span>
+            </div>
+            <div class="bp-card-duo">
+              <div class="bp-card">
+                <div style="display:flex;justify-content:space-between;font-weight:800;color:#b45309;font-size:0.7rem;">
+                  <span>MẶT TRƯỚC • C07</span><span>8 × 12 cm</span>
+                </div>
+                <div><strong>VN:</strong> "Khẩn cấp! Con bạn bị tai nạn cấp cứu, chuyển ngay 15 triệu để mổ gấp."</div>
+                <div style="color:var(--text-muted);font-size:0.7rem;"><strong>EN:</strong> "Urgent! Your child had an accident; transfer 15M VND now."</div>
+                <div style="font-size:0.67rem;color:#b45309;font-weight:700;">Bìa lịch tái chế • Bo tròn 4 góc • Ép băng keo trong</div>
+              </div>
+              <div class="bp-card bp-back">
+                <div style="font-size:0.68rem;letter-spacing:0.06em;opacity:0.85;">MẶT SAU (KHÔNG IN ĐÁP ÁN)</div>
+                <div style="font-weight:800;font-size:0.8rem;">CÔNG CỤ CHẨN ĐOÁN TIN NHẮN LỪA ĐẢO</div>
+                <div style="font-size:0.7rem;opacity:0.9;">THCS Lê Hồng Phong • P. Hải Châu</div>
+                <div style="font-size:0.66rem;background:rgba(255,255,255,0.16);padding:0.18rem 0.45rem;border-radius:4px;margin-top:0.15rem;">Dùng để BGK test khách quan &amp; luyện tập Offline</div>
+              </div>
+            </div>
+            <div class="bp-qr-strip">
+              <img src="assets/qr_tinnhiemmang.png" alt="Mã QR quét thật tới cổng tra cứu website lừa đảo tinnhiemmang.vn của Bộ Công an" />
+              <div>
+                <strong style="color:var(--safe);display:block;margin-bottom:0.12rem;">🔗 Mã QR thật dán mặt trong nắp hộp (quét thử ngay!)</strong>
+                <span>Dẫn thẳng tới <code>tinnhiemmang.vn/website-lua-dao</code> (Bộ Công an – Cục A05) để học sinh &amp; ba mẹ tự tra cứu link lạ ngoài đời.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minh họa 3 Hồ sơ Mẫu thật + Luồng 4 bước vận hành Công cụ -->
+        <div class="interaction-box">
+          <div style="font-size:0.84rem;font-weight:800;color:var(--primary);margin-bottom:0.5rem;">🔎 XEM THỬ 3 THẺ HỒ SƠ TÌNH HUỐNG MẪU (MẶT SAU KHÔNG IN ĐÁP ÁN ĐỂ KIỂM THỬ KHÁCH QUAN)</div>
+          <div class="sample-cards-3">
+            <div class="sample-card sc-game">
+              <div class="sc-head"><span>🗂️ HỒ SƠ C01</span><span class="badge badge-purple">Bẫy Game–Link</span></div>
+              <p><strong>VN:</strong> "Trúng 5.000 Robux miễn phí! Bấm link robux-free-2027.xyz đăng nhập ngay."</p>
+              <p class="sc-en"><strong>EN:</strong> "Won 5,000 free Robux! Click robux-free-2027.xyz &amp; log in now."</p>
+            </div>
+            <div class="sample-card sc-fin">
+              <div class="sc-head"><span>🗂️ HỒ SƠ C07</span><span class="badge badge-danger">Bẫy Tài chính</span></div>
+              <p><strong>VN:</strong> "Khẩn cấp! Con bạn bị tai nạn cấp cứu, chuyển ngay 15 triệu để mổ gấp."</p>
+              <p class="sc-en"><strong>EN:</strong> "Urgent! Your child had an accident; transfer 15M VND now."</p>
+            </div>
+            <div class="sample-card sc-safe">
+              <div class="sc-head"><span>🗂️ HỒ SƠ C15</span><span class="badge badge-safe">Tin An toàn</span></div>
+              <p><strong>VN:</strong> "Thầy gửi link bài tập Tin học trên cổng chính thức đuôi .edu.vn của trường."</p>
+              <p class="sc-en"><strong>EN:</strong> "Here is the IT homework link on our official .edu.vn portal."</p>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin:0.8rem 0 0.45rem;">
+            <span style="font-size:0.84rem;font-weight:800;color:var(--safe);">🔄 QUY TRÌNH 4 BƯỚC VẬN HÀNH CÔNG CỤ (100% SCRATCH 3.0)</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btnJumpToDiy">✂️ Xem hình 4 bước làm Bộ Thẻ &amp; Kho 4 Prompt AI →</button>
+          </div>
+          <div class="steps-4-flow">
+            <div class="s4-item"><strong>1. Tiếp nhận tin nhắn</strong><span>Dán tin nhắn Zalo/SMS lạ ngoài đời, hoặc rút 1 Thẻ Hồ sơ Mẫu (C01–C20) để kiểm thử.</span></div>
+            <div class="s4-item"><strong>2. Quét AI &amp; Dấu hiệu đỏ</strong><span><strong>Online:</strong> AI ML4K tính % nguy cơ + tìm Dấu hiệu đỏ.<br/><strong>Offline:</strong> Quét từ khóa đỏ &amp; tra mã C01–C20.</span></div>
+            <div class="s4-item"><strong>3. Cảnh báo &amp; Phát giọng đọc</strong><span>Đọc to lời khuyên xử lý (VN/EN) cho ông bà/HS; nếu <code>&lt;60%</code> cảnh báo dừng &amp; hỏi người thân.</span></div>
+            <div class="s4-item"><strong>4. Tra cứu &amp; Lưu nhật ký</strong><span>Ghi nhật ký <code>ds_LichSu</code> &amp; quét <strong>Mã QR Cục A05</strong> trên nắp hộp kiểm tra web giả thật!</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khối 0B: GIẢI MÃ 4 CHỮ S-T-E-M & QUY TRÌNH THIẾT KẾ KỸ THUẬT 5 BƯỚC (CV 3089 / KH 132) -->
+      <div class="card" id="stem-evidence-card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">🧬 Dự án này thể hiện STEM ở đâu? (4 trụ cột S–T–E–M &amp; Quy trình 5 Bước)</h2>
+            <p class="section-desc">Thuộc <strong>Lĩnh vực 3: Ứng dụng AI &amp; Năng lực số (KH 132)</strong> — chứng minh đủ 4 yếu tố Khoa học, Công nghệ, Kỹ thuật, Toán học bằng số liệu đo đếm thật, không cần mạch điện cơ khí.</p>
+          </div>
+          <span class="badge badge-primary">25% điểm Khoa học &amp; Giáo dục</span>
+        </div>
+
+        <div class="stem-4-grid">
+          <div class="stem-pillar st-s">
+            <div class="stem-letter-row">
+              <span class="stem-letter-badge">S</span>
+              <div>
+                <strong style="font-size:0.9rem;display:block;">Science • Khoa học</strong>
+                <span style="font-size:0.72rem;color:var(--text-muted);">Thực nghiệm &amp; Khoa học dữ liệu</span>
+              </div>
+            </div>
+            <ul>
+              <li><strong>Kiểm chứng giả thuyết có đối chứng:</strong> Đo AI trên <strong>Test Set 30 câu độc lập (TS01–TS30)</strong> không lẫn dữ liệu học &amp; khảo sát <strong>Pre/Post-test 60–80 HS</strong>.</li>
+              <li><strong>Khoa học môi trường:</strong> Tái chế 100% bìa lịch &amp; hộp giấy cũ, phủ băng keo trong chống ẩm tăng độ bền vật lý.</li>
+            </ul>
+          </div>
+          <div class="stem-pillar st-t">
+            <div class="stem-letter-row">
+              <span class="stem-letter-badge">T</span>
+              <div>
+                <strong style="font-size:0.9rem;display:block;">Technology • Công nghệ</strong>
+                <span style="font-size:0.72rem;color:var(--text-muted);">AI Học máy, Scratch 3 &amp; PWA</span>
+              </div>
+            </div>
+            <ul>
+              <li><strong>Huấn luyện AI (ML4K):</strong> Học có giám sát phân loại văn bản (90 → 150 câu song ngữ) &amp; nhận diện ảnh Webcam (V2.0).</li>
+              <li><strong>AI có giải thích &amp; đa nền tảng:</strong> Chỉ Dấu hiệu đỏ, chốt chặn <code>&lt;60%</code>, giọng đọc TTS, đóng gói <code>.html</code> Offline &amp; <strong>Web App điện thoại (PWA)</strong> + QR Cục A05.</li>
+            </ul>
+          </div>
+          <div class="stem-pillar st-e">
+            <div class="stem-letter-row">
+              <span class="stem-letter-badge">E</span>
+              <div>
+                <strong style="font-size:0.9rem;display:block;">Engineering • Kỹ thuật</strong>
+                <span style="font-size:0.72rem;color:var(--text-muted);">Quy trình Thiết kế Kỹ thuật 5 bước</span>
+              </div>
+            </div>
+            <ul>
+              <li><strong>Thiết kế &amp; cải tiến lặp V1.0 → V2.0:</strong> So sánh phương án, thiết kế 4 màn hình <code>Broadcast</code>, hàm kiểm thử biên (chặn dấu cách, chống bấm đúp, bảo toàn dữ liệu gốc).</li>
+              <li><strong>Gia công sản phẩm an toàn:</strong> Thẻ <code>8×12 cm</code> bo tròn 4 góc, hộp đựng vừa khít dán Tem 30 giây.</li>
+            </ul>
+          </div>
+          <div class="stem-pillar st-m">
+            <div class="stem-letter-row">
+              <span class="stem-letter-badge">M</span>
+              <div>
+                <strong style="font-size:0.9rem;display:block;">Mathematics • Toán học</strong>
+                <span style="font-size:0.72rem;color:var(--text-muted);">Xác suất, Thống kê &amp; Hình học</span>
+              </div>
+            </div>
+            <ul>
+              <li><strong>Xác suất &amp; Thống kê (Toán 7–9):</strong> Độ tin cậy <code>0–100%</code>, <strong>Ma trận nhầm lẫn 3×3</strong>, bài toán tối ưu ngưỡng <strong>50%–60%–70%</strong> &amp; biểu đồ tăng trưởng Pre/Post-test.</li>
+              <li><strong>Hình học &amp; Dự toán:</strong> Chia lưới cắt <code>8×12 cm</code> ít giấy thừa nhất; tối ưu bảng chi phí <strong>~20.000đ</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bgk-script-box">
+          <strong>🎤 Gợi ý trả lời 15 giây khi BGK hỏi "STEM nằm ở đâu?":</strong>
+          <em>"Thưa thầy/cô, STEM theo CV 3089 không chỉ là mạch điện cơ khí mà là vận dụng liên môn theo 5 bước thiết kế kỹ thuật: <strong>S</strong> là thực nghiệm đối chứng trên Test Set độc lập &amp; 60–80 học sinh; <strong>T</strong> là AI có giải thích &amp; Web App điện thoại chạy Offline; <strong>E</strong> là chu trình thiết kế – kiểm thử – cải tiến lặp từ V1.0 lên V2.0; và <strong>M</strong> là Toán Xác suất – Thống kê qua Ma trận 3×3 và tối ưu ngưỡng 60%."</em>
+        </div>
+
+        <div style="margin-top:1rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <strong style="font-size:0.86rem;color:var(--text);">⚙️ QUY TRÌNH THIẾT KẾ KỸ THUẬT STEM 5 BƯỚC TRÊN WEBSITE (BẤM TỪNG BƯỚC ĐỂ MỞ CÔNG CỤ)</strong>
+          <span class="badge badge-neutral">Chuẩn CV 3089 &amp; Mục II.3 KH 132</span>
+        </div>
+
+        <div class="stem-5steps-grid">
+          <button type="button" class="stem-step-card" data-jump-tab="tab-4" data-jump-scroll="stem-form-card">
+            <div>
+              <div class="stem-step-num">HĐ 1 • Xác định vấn đề</div>
+              <strong style="font-size:0.84rem;display:block;margin:0.18rem 0;">Bài toán lừa đảo thực tế</strong>
+              <div class="stem-step-desc">Chốt yêu cầu sản phẩm: miễn phí 0đ, chạy Offline &amp; AI, đọc giọng nói cho HS &amp; ông bà.</div>
+            </div>
+            <span class="stem-step-link">Viết HĐ 1 tại Tab 4 →</span>
+          </button>
+          <button type="button" class="stem-step-card" data-jump-tab="tab-3" data-jump-scroll="tab-3">
+            <div>
+              <div class="stem-step-num">HĐ 2 • Kiến thức nền</div>
+              <strong style="font-size:0.84rem;display:block;margin:0.18rem 0;">Liên môn S–T–E–M</strong>
+              <div class="stem-step-desc">24 thủ đoạn Cục A05, Học máy có giám sát ML4K, 90 câu song ngữ VN–EN, Toán xác suất.</div>
+            </div>
+            <span class="stem-step-link">Mở Lab AI tại Tab 3 →</span>
+          </button>
+          <button type="button" class="stem-step-card" data-jump-tab="tab-4" data-jump-scroll="scratch-blueprint-card">
+            <div>
+              <div class="stem-step-num">HĐ 3 • Chọn giải pháp</div>
+              <strong style="font-size:0.84rem;display:block;margin:0.18rem 0;">Kiến trúc 2 chế độ</strong>
+              <div class="stem-step-desc">Chọn 4 màn Broadcast Scratch 3, bộ 20 thẻ tái chế C01–C20 &amp; tách biệt Test Set TS01–TS30.</div>
+            </div>
+            <span class="stem-step-link">Xem Bản vẽ tại Tab 4 →</span>
+          </button>
+          <button type="button" class="stem-step-card" data-jump-tab="tab-3" data-jump-scroll="testSetBody">
+            <div>
+              <div class="stem-step-num">HĐ 4 • Chế tạo &amp; Thử nghiệm</div>
+              <strong style="font-size:0.84rem;display:block;margin:0.18rem 0;">Bản V1.0 &amp; Đo kiểm thật</strong>
+              <div class="stem-step-desc">Gia công 20 thẻ + code Scratch + chạy Test Set 30 câu vẽ Ma trận 3×3 &amp; đối chứng 50/60/70%.</div>
+            </div>
+            <span class="stem-step-link">Đo Ma trận tại Tab 3 →</span>
+          </button>
+          <button type="button" class="stem-step-card" data-jump-tab="tab-2" data-jump-scroll="tab-2">
+            <div>
+              <div class="stem-step-num">HĐ 5 • Cải tiến &amp; Chia sẻ</div>
+              <strong style="font-size:0.84rem;display:block;margin:0.18rem 0;">Nâng cấp V2.0 (15/02)</strong>
+              <div class="stem-step-desc">Sửa lỗi từ Ma trận 3×3 → 150 câu + Web App điện thoại (PWA) + khảo sát 60–80 HS + báo cáo ≤5p.</div>
+            </div>
+            <span class="stem-step-link">Xem Lộ trình tại Tab 2 →</span>
+          </button>
+        </div>
+
+        <div class="stem-loop-bar">
+          <span>🔁 <strong>Vòng lặp Kỹ thuật chuẩn STEM:</strong> V1.0 (08/01: 90 câu + Offline/AI) → <strong>Đo lỗi Ma trận 3×3 &amp; Test Set 30 câu</strong> → Cải tiến V2.0 (15/02: 150 câu + Web App điện thoại PWA + Webcam AI) → Chung kết 27/02.</span>
+          <span class="badge badge-purple">Gắn liền rèn khung Scratch thi Bảng D2 (16/01)</span>
+        </div>
+      </div>
+
+      <!-- Khối 1: Kết quả mong đợi của sản phẩm -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">🎯 4 Sản phẩm đầu ra cần tạo được</h2>
+            <p class="section-desc" id="archConcept"></p>
+          </div>
+          <span class="badge badge-safe">4 Đầu ra bắt buộc</span>
+        </div>
+        <div class="grid-4" id="expectedOutcomesGrid"></div>
+        <div style="margin-top:0.9rem;font-size:0.84rem;font-weight:800;color:var(--primary);">🏆 5 VŨ KHÍ NÂNG TRÌNH GIẢI NHẤT (LỘ TRÌNH KÉP: V1.0 PA A → V2.0 PA A+B)</div>
+        <div class="pro-strip" id="proUpgradesGrid"></div>
+        <div class="chip-row" id="orientationChips"></div>
+      </div>
+
+      <!-- Khối 2: Phân vai rõ ràng 2 học sinh -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Phân công vai trò 2 Học sinh (Đúng người – Rõ đầu ra)</h2>
+            <p class="section-desc">Mỗi bạn giữ 1 mũi nhọn xuyên suốt từ 13/12/2026 đến 27/02/2027, không chồng chéo.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnJumpToRoadmap">Xem lịch từng tuần →</button>
+        </div>
+        <div class="grid-2" id="studentRolesGrid"></div>
+      </div>
+
+      <!-- Khối 3: 5 Tiêu chí chấm điểm KH 132, Sơ đồ 2 Chế độ & Đường găng 7 Mốc -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">📊 5 Tiêu chí chấm điểm STEM (KH 132/KH-THCSLHP) &amp; Sơ đồ 2 Chế độ</h2>
+            <p class="section-desc"><strong>Giải thưởng STEM:</strong> 04 Nhất • 04 Nhì • 08 Ba • 12 KK + Cộng điểm thi đua Đợt 3 | <strong>Nơi nộp 08/01:</strong> Phòng Liên đội (Thầy Bùi Đức Dũng / Thầy Nguyễn Đô).</p>
+          </div>
+          <span class="badge badge-neutral">KH 132/KH-THCSLHP (27/11/2026)</span>
+        </div>
+        <div class="grid-5" id="stemRubric132Grid" style="margin-bottom: 1rem;"></div>
+        <div class="visual-diagram-box" aria-label="Sơ đồ hoạt động Công Cụ Chẩn Đoán Tin Nhắn Lừa Đảo 2 chế độ">
+          <svg viewBox="0 0 920 225" xmlns="http://www.w3.org/2000/svg" role="img">
+            <defs>
+              <marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="#2563eb"/>
+              </marker>
+              <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="#059669"/>
+              </marker>
+            </defs>
+            <!-- Node 1: Physical Sample Cards -->
+            <rect x="14" y="62" width="182" height="100" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="105" y="92" text-anchor="middle" font-size="22">🗂️</text>
+            <text x="105" y="116" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Tin Thật / 20 Hồ Sơ</text>
+            <text x="105" y="135" text-anchor="middle" font-size="11.5" fill="#475569">Zalo/SMS &amp; Thẻ C01–C20</text>
+            <text x="105" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">+ QR Cục A05 trên nắp hộp</text>
+
+            <!-- Arrow 1 -> 2 -->
+            <line x1="196" y1="112" x2="246" y2="112" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrB)"/>
+
+            <!-- Node 2: Scratch Core -->
+            <rect x="252" y="62" width="180" height="100" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+            <text x="342" y="92" text-anchor="middle" font-size="22">🩺</text>
+            <text x="342" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Chẩn Đoán Lừa Đảo</text>
+            <text x="342" y="135" text-anchor="middle" font-size="11.5" fill="#475569">100% Scratch 3.0 + TTS</text>
+            <text x="342" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">Quét Dấu hiệu đỏ (XAI)</text>
+
+            <!-- Branch Top: Offline Mode -->
+            <path d="M432 95 C470 95, 470 55, 514 55" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrG)"/>
+            <rect x="520" y="12" width="386" height="86" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="546" y="42" font-size="13" font-weight="800" fill="#047857">💻 TRẠM OFFLINE (V1.0: 08/01 → V2.0: 15/02)</text>
+            <text x="546" y="64" font-size="12" fill="#0f172a">• File .html TurboWarp: quét dấu hiệu đỏ không cần mạng</text>
+            <text x="546" y="83" font-size="12" fill="#0f172a">• Kiểm thử 20 Hồ sơ Mẫu C01–C20 ngay trong lớp học</text>
+
+            <!-- Branch Bottom: AI Online Mode -->
+            <path d="M432 130 C470 130, 470 168, 514 168" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrB)"/>
+            <rect x="520" y="124" width="386" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="546" y="153" font-size="13" font-weight="800" fill="#1d4ed8">🤖 TRẠM CHẨN ĐOÁN AI (Song song từ V1.0)</text>
+            <text x="546" y="175" font-size="12" fill="#0f172a">• Dán tin Zalo/SMS thật → AI đoán + chỉ Dấu hiệu đỏ + đọc TTS</text>
+            <text x="546" y="195" font-size="12" font-weight="700" fill="#6d28d9">• V2.0 (15/02): 150 câu + Web App Điện thoại (PWA) + Webcam AI</text>
+          </svg>
+        </div>
+        <div class="milestone-strip" id="milestonesStrip"></div>
+      </div>
+
+      <!-- Khối 4: Hướng phát triển & Khả năng mở rộng 3 Cấp độ -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">🚀 Khả năng mở rộng &amp; Hướng phát triển (3 Cấp độ)</h2>
+            <p class="section-desc">Trả lời trọn vẹn tiêu chí <strong>Khả năng ứng dụng &amp; nhân rộng (25% KH 132)</strong> và định hướng phát triển lâu dài.</p>
+          </div>
+          <span class="badge badge-safe">Mở rộng không cần viết lại từ đầu</span>
+        </div>
+        <div class="grid-3" id="expansionRoadmapGrid"></div>
+      </div>
+
+      <!-- Khối 5: Thư viện tài liệu kiểm chứng (thu gọn gọn gàng) -->
+      <details class="clean-details">
+        <summary>
+          <span>📚 Thư viện Sách &amp; Tài liệu kiểm chứng (6 nguồn + 3 PDF gốc ML4K)</span>
+          <a class="btn btn-sm" href="tai_lieu_tham_khao/00_MUC_LUC_NGUON_KIEM_CHUNG.md" target="_blank" rel="noopener">Mục lục (.md)</a>
+        </summary>
+        <div class="grid-3" id="libraryGrid" style="margin-top: 0.85rem;"></div>
+      </details>
+    </section>
+
+    <!-- ==================== TAB 2: LỘ TRÌNH 11 TUẦN ==================== -->
+    <section id="tab-2" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Đếm ngược 5 mốc chính (KH 132 STEM &amp; KH 6073 Bảng D2)</h2>
+            <p class="section-desc">Bổ sung: <strong>05/01</strong> PL2 GV giám thị • <strong>08–12/01</strong> Chấm Vòng loại STEM • <strong>17/01</strong> Bế mạc THT.</p>
+          </div>
+        </div>
+        <div class="grid-5" id="countdownGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Lộ trình 11 Tuần (1 buổi gặp GV + 20–30p/ngày ở nhà)</h2>
+            <p class="section-desc">Chọn bộ lọc <strong>HS 1</strong> hoặc <strong>HS 2</strong> để chỉ xem đúng việc của mình. Ô tick lưu tự động.</p>
+          </div>
+          <div class="action-btns">
+            <button type="button" class="btn btn-sm" id="btnExpandAllWeeks">Mở tất cả</button>
+            <button type="button" class="btn btn-sm" id="btnCollapseAllWeeks">Thu gọn</button>
+          </div>
+        </div>
+        <div class="phase-journey" id="phaseJourneyBar">
+          <button type="button" class="phase-node" data-wfilter-jump="phase1">
+            <div style="font-size:0.75rem;font-weight:800;color:var(--primary);">CHẶNG 1 • TUẦN 1–4</div>
+            <div style="font-weight:700;font-size:0.9rem;">📦 Nộp Bản V1.0 Đủ 2 Chế độ (08/01)</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">20 thẻ C01–C20 • Offline + AI 90 câu</div>
+          </button>
+          <button type="button" class="phase-node" data-wfilter-jump="phase2">
+            <div style="font-size:0.75rem;font-weight:800;color:var(--purple);">CHẶNG 2 • TUẦN 5</div>
+            <div style="font-weight:700;font-size:0.9rem;">⏱️ Tách riêng Bảng D2 (16/01)</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Ngắt mạng 150p • 3 đề thi giả định</div>
+          </button>
+          <button type="button" class="phase-node" data-wfilter-jump="phase3">
+            <div style="font-size:0.75rem;font-weight:800;color:var(--safe);">CHẶNG 3 • TUẦN 6–11</div>
+            <div style="font-weight:700;font-size:0.9rem;">🚀 Bản Cải tiến V2.0 (15/02 → 27/02)</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">AI 150 câu + TTS • 60–80 HS • Nói ≤5p</div>
+          </button>
+        </div>
+
+        <div class="filter-bar" id="roleFilterBar" style="margin-bottom: 0.55rem;">
+          <span style="font-size:0.83rem;font-weight:700;color:var(--text-muted);">Lọc vai trò:</span>
+          <button type="button" class="filter-btn active" data-rfilter="both">Cả 2 Học sinh</button>
+          <button type="button" class="filter-btn" data-rfilter="hs1">Chỉ việc HS 1</button>
+          <button type="button" class="filter-btn" data-rfilter="hs2">Chỉ việc HS 2</button>
+        </div>
+        <div class="filter-bar" id="weekFilterBar">
+          <span style="font-size:0.83rem;font-weight:700;color:var(--text-muted);">Giai đoạn:</span>
+          <button type="button" class="filter-btn active" data-wfilter="all">11 tuần</button>
+          <button type="button" class="filter-btn" data-wfilter="phase1">Bản lõi STEM (T1–T4)</button>
+          <button type="button" class="filter-btn" data-wfilter="phase2">Bảng D2 (T5)</button>
+          <button type="button" class="filter-btn" data-wfilter="phase3">Chung kết (T6–T11)</button>
+        </div>
+        <div id="roadmapContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PHÒNG LAB ML4K & 90 CÂU ==================== -->
+    <section id="tab-3" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Quy trình 4 bước Phòng Lab Machine Learning for Kids (Text)</h2>
+            <p class="section-desc">Xây dựng mô hình AI phân loại tin nhắn 3 nhãn cân bằng và xử lý an toàn khi độ tin cậy <code>confidence &lt; 60%</code>.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="https://machinelearningforkids.co.uk/" target="_blank" rel="noopener">Mở ML4K Online</a>
+        </div>
+        <div class="step-grid">
+          <div class="step-box">
+            <div style="font-size:1.5rem;margin-bottom:0.2rem;">📁</div>
+            <span class="step-num">Bước 1 • Create</span>
+            <h4>Tạo dự án Text</h4>
+            <p class="section-desc">Lưu <code>in your web browser</code> (1 Chrome cố định, không cần API key).</p>
+          </div>
+          <div class="step-box">
+            <div style="font-size:1.5rem;margin-bottom:0.2rem;">🏷️</div>
+            <span class="step-num">Bước 2 • Train</span>
+            <h4>Nạp 3 Thùng nhãn</h4>
+            <p class="section-desc">Nhập <strong>từng câu VN/EN riêng</strong> vào 3 nhãn cân bằng (30 → 50 câu).</p>
+          </div>
+          <div class="step-box">
+            <div style="font-size:1.5rem;margin-bottom:0.2rem;">🧪</div>
+            <span class="step-num">Bước 3 • Test Set</span>
+            <h4>Đo bằng TS01–TS30</h4>
+            <p class="section-desc">Bấm <em>Train</em> rồi kiểm định 30 câu độc lập bên dưới (đích ≥ 80%).</p>
+          </div>
+          <div class="step-box">
+            <div style="font-size:1.5rem;margin-bottom:0.2rem;">🛡️</div>
+            <span class="step-num">Bước 4 • Scratch 3</span>
+            <h4>Chốt chặn &lt; 60%</h4>
+            <p class="section-desc">Dùng <code>recognise text (label)</code> &amp; <code>(confidence)</code>.</p>
+          </div>
+        </div>
+        <div class="conf-gauge" aria-label="Thang đo độ tin cậy AI">
+          <div class="conf-zone conf-red">🛑 0% – 59% • KHÔNG KẾT LUẬN<br /><span style="font-weight:500;">Cảnh báo hỏi thầy cô / phụ huynh</span></div>
+          <div class="conf-zone conf-amber">⚠️ 60% – 79%<br /><span style="font-weight:500;">Cẩn trọng</span></div>
+          <div class="conf-zone conf-green">✅ 80% – 100%<br /><span style="font-weight:500;">Tin cậy cao</span></div>
+        </div>
+        <pre class="code-block" id="ml4kSnippet">đặt [bien_DoTinCay] thành (recognise text (bien_TinNhan) (confidence))
+nếu &lt;(bien_DoTinCay) &lt; [60]&gt; thì → nói [AI chưa đủ tin cậy (&lt;60%)! Hãy hỏi thầy cô / phụ huynh!]</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Bộ dữ liệu chuẩn hóa 90 câu song ngữ Việt–Anh (30 câu/nhãn, 0 trùng lặp)</h2>
+            <p class="section-desc">Bấm <strong>Copy VN</strong> hoặc <strong>Copy EN</strong> từng câu để dán vào ô <code>+ Add example</code> của ML4K (nhập riêng dòng VN và EN). Các nút <em>Copy nhóm</em> dùng khi nhập hàng loạt vào List Scratch hoặc làm thẻ bài.</p>
+          </div>
+          <span class="badge badge-primary" id="datasetCountBadge">Hiển thị: 90 / 90 câu</span>
+        </div>
+
+        <div class="filter-bar" id="labelFilterBar">
+          <button type="button" class="filter-btn active" data-lfilter="ALL">Tất cả (90)</button>
+          <button type="button" class="filter-btn" data-lfilter="An_toan">An_toan (30)</button>
+          <button type="button" class="filter-btn" data-lfilter="Lua_dao_Tai_chinh">Lua_dao_Tai_chinh (30)</button>
+          <button type="button" class="filter-btn" data-lfilter="Lua_dao_Game_Link">Lua_dao_Game_Link (30)</button>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="search-box">
+            <input type="text" id="datasetSearch" placeholder="Tìm nhanh theo từ khóa tiếng Việt, tiếng Anh hoặc mã (VD: OTP, Robux, AT05)..." />
+          </div>
+          <div class="action-btns">
+            <button type="button" class="btn btn-sm" id="btnCopyGroupVI">Copy nhóm VN (Scratch List)</button>
+            <button type="button" class="btn btn-sm" id="btnCopyGroupEN">Copy nhóm EN (Scratch List)</button>
+            <button type="button" class="btn btn-sm" id="btnCopyGroupBI">Copy nhóm Song ngữ (Thẻ bài)</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportDatasetTxt">Tải .TXT</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table mobile-stack">
+            <thead>
+              <tr>
+                <th>Mã</th>
+                <th>Nhãn ML4K</th>
+                <th>Tiếng Việt (VN)</th>
+                <th>Tiếng Anh (EN)</th>
+                <th>Sao chép nhanh</th>
+              </tr>
+            </thead>
+            <tbody id="datasetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Bảng Kiểm định Test Set Độc lập (30 câu TS01–TS30 — tự tính % Độ chính xác)</h2>
+            <p class="section-desc">30 câu <code>TS01–TS30</code> <strong>không trùng</strong> bộ 90 câu Train và tách biệt mã thẻ <code>C01–C20</code>. Phải nhập <strong>đủ cả AI dự đoán &amp; Confidence (%)</strong> mới được tính đạt chuẩn.</p>
+          </div>
+          <div class="action-btns">
+            <button type="button" class="btn btn-sm" id="btnExportTestReport">Xuất báo cáo Test .TXT</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btnResetTestSet">Xóa kết quả nhập</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiTested">0 / 30</div>
+            <div class="kpi-label">Số câu đã kiểm thử</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiStrictAcc">0.0%</div>
+            <div class="kpi-label">Độ chính xác chuẩn (Đúng &amp; ≥60%)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiRawAcc">0.0%</div>
+            <div class="kpi-label">Đúng nhãn thô (bất kể %)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiLowConf">0</div>
+            <div class="kpi-label">Số câu cảnh báo &lt; 60%</div>
+          </div>
+        </div>
+
+        <div class="chip-row" id="testLabelBreakdown" style="margin-bottom: 0.75rem;"></div>
+
+        <!-- Phòng Lab Khoa học Tự động: Ma trận nhầm lẫn 3x3 & Đối chứng 3 ngưỡng 50/60/70% -->
+        <div class="sci-panel-grid">
+          <div class="sci-box">
+            <h3 style="font-size:0.93rem;margin-bottom:0.35rem;">📊 Ma trận nhầm lẫn 3×3 (Confusion Matrix — Tự động)</h3>
+            <p class="section-desc" style="margin-bottom:0.5rem;">Ô xanh chéo = đoán đúng ≥60%. Ô đỏ = bị nhầm nhãn cần bổ sung dữ liệu Train.</p>
+            <div style="overflow-x:auto;">
+              <table class="cm-table" id="confusionMatrixTable">
+                <thead>
+                  <tr>
+                    <th>Thật \ Đoán</th>
+                    <th>An_toan</th>
+                    <th>Tai_chinh</th>
+                    <th>Game_Link</th>
+                    <th>&lt;60%</th>
+                  </tr>
+                </thead>
+                <tbody id="confusionMatrixBody"></tbody>
+              </table>
+            </div>
+            <div id="cmDiagnosticHint" style="font-size:0.8rem;color:var(--text-muted);margin-top:0.45rem;"></div>
+          </div>
+
+          <div class="sci-box">
+            <h3 style="font-size:0.93rem;margin-bottom:0.35rem;">🎯 Đối chứng 3 Ngưỡng 50% – 60% – 70% (Tự động)</h3>
+            <p class="section-desc" style="margin-bottom:0.5rem;">Số liệu thực nghiệm chứng minh trước BGK vì sao chọn chốt chặn <strong>60%</strong>.</p>
+            <div style="overflow-x:auto;">
+              <table class="cm-table" id="thresholdCompareTable">
+                <thead>
+                  <tr>
+                    <th>Ngưỡng</th>
+                    <th>Đạt chuẩn</th>
+                    <th>Sai lọt lưới</th>
+                    <th>Cảnh báo (&lt;)</th>
+                  </tr>
+                </thead>
+                <tbody id="thresholdCompareBody"></tbody>
+              </table>
+            </div>
+            <div style="font-size:0.79rem;color:var(--primary);margin-top:0.45rem;"><strong>Mẹo trả lời BGK:</strong> Ngưỡng tốt nhất có <em>Sai lọt lưới</em> thấp nhất trong khi giữ <em>Đạt chuẩn</em> cao!</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table mobile-stack">
+            <thead>
+              <tr>
+                <th>Mã</th>
+                <th>Câu kiểm thử độc lập (VN / EN)</th>
+                <th>Nhãn thật</th>
+                <th>AI dự đoán</th>
+                <th>Confidence (%)</th>
+                <th>Đánh giá</th>
+              </tr>
+            </thead>
+            <tbody id="testSetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: BẢN VẼ SCRATCH, OFFLINE & 5 HĐ STEM ==================== -->
+    <section id="tab-4" class="tab-panel" role="tabpanel">
+      <div class="card" id="scratch-blueprint-card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Sơ đồ 4 màn hình Scratch chuẩn &amp; Quy ước mã nguồn</h2>
+            <p class="section-desc">Bấm vào từng màn hình để xem tin nhắn <code>Broadcast</code>, danh sách nhân vật Ẩn/Hiện và quy tắc chống lỗi.</p>
+          </div>
+        </div>
+        <div class="flow-grid" id="screenFlowGrid"></div>
+        <div class="flow-detail" id="screenFlowDetail"></div>
+
+        <h3 style="font-size: 1rem; margin-top: 1rem;">Quy ước đặt tên biến, danh sách &amp; hàm con (Chuẩn bài bản KH 6073)</h3>
+        <div class="table-wrap">
+          <table class="data-table mobile-stack">
+            <thead>
+              <tr>
+                <th>Tiền tố</th>
+                <th>Loại đối tượng</th>
+                <th>Ví dụ chuẩn</th>
+                <th>Nguyên tắc bắt buộc</th>
+              </tr>
+            </thead>
+            <tbody id="namingRulesBody"></tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size: 1rem; margin-top: 1rem;">🏆 Hướng dẫn Code 3 Tính năng Nâng trình Giải Nhất (Scratch 3 + ML4K)</h3>
+        <div class="grid-3" style="margin-top:0.5rem;">
+          <div class="step-box">
+            <span class="step-num">V1.0 • Explainable AI (XAI)</span>
+            <h4>1. Quét Dấu hiệu đỏ (Red Flags)</h4>
+            <pre class="code-block" style="font-size:0.77rem;">định nghĩa ham_QuetDauHieuDo (tinNhan)
+  đặt [bien_LyDoDo] thành []
+  duyệt từng (tuKhoa) trong [ds_TuKhoaDo]
+    nếu &lt;(tinNhan) chứa (tuKhoa)&gt; thì
+      nối (tuKhoa) vào [bien_LyDoDo]
+// ds_TuKhoaDo: OTP, chuyển ngay, cấp cứu,
+// Robux, mật khẩu, .xyz, phí giữ chỗ</pre>
+          </div>
+          <div class="step-box">
+            <span class="step-num">V1.0 • Song ngữ CV 734</span>
+            <h4>2. Giọng đọc Text-to-Speech</h4>
+            <pre class="code-block" style="font-size:0.77rem;">// Thêm Extension: Text to Speech
+nếu &lt;(bien_NgonNgu) = [VN]&gt; thì
+  set language to [Vietnamese]
+  speak (bien_CanhBao_VN)
+nếu không thì
+  set language to [English]
+  speak (bien_CanhBao_EN)</pre>
+          </div>
+          <div class="step-box">
+            <span class="step-num" style="color:var(--purple);">V2.0 • Phương án B (15/02)</span>
+            <h4>3. Quét thẻ Không chạm Webcam</h4>
+            <pre class="code-block" style="font-size:0.77rem;">// Dự án ML4K 2: Recognising IMAGES
+// 6 thẻ Demo dán biểu tượng tương phản
+đặt [bien_The] = recognise image (webcam) (label)
+đặt [bien_ConfCam] = recognise image (webcam) (confidence)
+nếu &lt;(bien_ConfCam) &gt; [74]&gt; thì
+  ham_MoThe (bien_The)
+// Luôn giữ nút "Gõ mã C01–C20" dự phòng!</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khối DIY 4 Bước làm 20 Thẻ Tái Chế + Vật liệu (Trực quan) -->
+      <div class="card no-print" id="diy-cards-guide-card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">✂️ Hướng dẫn Trực quan: Cách làm 20 Thẻ Bài Tái Chế (C01–C20)</h2>
+            <p class="section-desc"><strong>100% Scratch 3.0 thuần</strong> (không cần Python). Chi phí toàn bộ ~20.000đ, tận dụng bìa lịch cũ an toàn, dễ làm trong Tuần 2.</p>
+          </div>
+          <span class="badge badge-warn">Thời gian thực làm ~75 phút</span>
+        </div>
+
+        <img class="diy-hero-img" src="assets/diy_card_4steps.jpg" alt="Minh họa trực quan 4 bước làm 20 thẻ bài bìa lịch tái chế: cắt bo góc, dán mặt trước sau, phủ băng keo trong chống thấm, xếp vào hộp gắn QR" />
+
+        <div style="font-size:0.82rem;font-weight:800;color:var(--text-muted);margin-bottom:0.4rem;">🧰 VẬT LIỆU CẦN CHUẨN BỊ (TÁI CHẾ &amp; SIÊU TIẾT KIỆM):</div>
+        <div class="mat-pill-grid">
+          <span class="mat-pill">📅 Bìa lịch cứng / vỏ hộp bánh cũ (0đ)</span>
+          <span class="mat-pill">✂️ Kéo đầu tròn an toàn + thước + bút chì</span>
+          <span class="mat-pill">📄 5 tờ A4 in 20 câu từ Tab 3 (~5.000đ)</span>
+          <span class="mat-pill">🧴 Hồ khô / keo sữa (~5.000đ)</span>
+          <span class="mat-pill">🎞️ Băng keo trong bản to (ép nhựa 0đ)</span>
+          <span class="mat-pill">📦 01 hộp giấy tái chế đựng thẻ (0đ)</span>
+        </div>
+
+        <div class="diy-steps-grid">
+          <div class="diy-step diy-ai">
+            <div style="font-size:0.74rem;font-weight:800;color:var(--primary);margin-bottom:0.2rem;">⚡ BƯỚC 1 • DÙNG AI (-80% TIME)</div>
+            <strong>In nhanh 20 mặt thẻ (15p)</strong>
+            <p style="margin:0.25rem 0 0;">Copy 20 câu song ngữ từ Tab 3 → nhờ AI / Canva dàn sẵn bảng <strong>4 thẻ/trang A4</strong> (kèm mã C01–C20), in 1 lượt 5 tờ A4 đen trắng (không phải chép tay!).</p>
+          </div>
+          <div class="diy-step">
+            <div style="font-size:0.74rem;font-weight:800;color:var(--safe);margin-bottom:0.2rem;">✂️ BƯỚC 2 • HS TỰ LÀM (20p)</div>
+            <strong>Kẻ &amp; Cắt phôi 8×12 cm</strong>
+            <p style="margin:0.25rem 0 0;">Kẻ lưới <code>8×12 cm</code> lên bìa lịch cũ → dùng <strong>kéo đầu tròn an toàn</strong> cắt 20 phôi thẻ → cắt <strong>bo tròn 4 góc</strong> cho đẹp &amp; không sắc tay.</p>
+          </div>
+          <div class="diy-step">
+            <div style="font-size:0.74rem;font-weight:800;color:var(--safe);margin-bottom:0.2rem;">🎞️ BƯỚC 3 • ÉP NHỰA 0 ĐỒNG (25p)</div>
+            <strong>Dán 2 mặt &amp; Phủ băng keo</strong>
+            <p style="margin:0.25rem 0 0;">Dán chữ lên mặt trước, dán hình logo Công Cụ Chẩn Đoán lên mặt sau (<em>KHÔNG in đáp án</em>) → <strong>dán phủ băng keo trong bản to</strong> 2 mặt để thẻ bóng, cứng, chống thấm nước!</p>
+          </div>
+          <div class="diy-step">
+            <div style="font-size:0.74rem;font-weight:800;color:var(--safe);margin-bottom:0.2rem;">📦 BƯỚC 4 • HOÀN THIỆN HỘP (15p)</div>
+            <strong>Đóng hộp + QR + Chụp ảnh</strong>
+            <p style="margin:0.25rem 0 0;">Xếp vào hộp tái chế → dán <strong>Tem 30s</strong> ngoài nắp + <strong>Mã QR Cục A05</strong> mặt trong; 6 thẻ Demo V2.0 dán hình màu lớn cho Webcam. <em>Chụp 5 ảnh quá trình làm!</em></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khối Chiến lược Dùng AI Rút Ngắn Thời Gian vs HS Tự Làm -->
+      <div class="card no-print" id="ai-timesaver-card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">⚡ Bước nào dùng AI rút ngắn thời gian? — Bước nào HS bắt buộc tự làm?</h2>
+            <p class="section-desc">Phân ranh giới rõ ràng giúp 2 em <strong>tiết kiệm ~10–12 giờ công sức</strong> (tránh quá tải ôn thi HK1) nhưng vẫn <strong>làm chủ 100% kiến thức</strong> khi thi D2 &amp; phỏng vấn BGK.</p>
+          </div>
+          <span class="badge badge-primary">Tiết kiệm ~60% thời gian</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="ai-split-box box-ai">
+            <strong style="color:var(--primary);font-size:0.95rem;">⚡ NÊN DÙNG AI HỖ TRỢ RÚT NGẮN THỜI GIAN (HS kiểm duyệt lại)</strong>
+            <ul>
+              <li><strong>Sinh biến thể &amp; soát tiếng Anh (90 → 150 câu):</strong> Dùng AI gợi ý thêm tình huống &amp; sửa lỗi ngữ pháp EN → <em>tiết kiệm ~3 giờ</em>.</li>
+              <li><strong>Vẽ nhân vật Sprite, nút bấm, phông nền Scratch &amp; dàn trang 20 thẻ:</strong> Dùng AI tạo ảnh PNG trong suốt nạp thẳng vào Scratch thay vì mất 2 buổi tự vẽ chuột → <em>tiết kiệm ~4 giờ</em>.</li>
+              <li><strong>Soạn Form khảo sát &amp; vẽ biểu đồ cột Pre/Post-test:</strong> Dùng AI tạo nhanh Google Form 10 câu &amp; biểu đồ so sánh 60–80 HS → <em>tiết kiệm ~2 giờ</em>.</li>
+              <li><strong>Luyện phát âm tiếng Anh &amp; tập hỏi đáp BGK:</strong> Cho AI đọc mẫu thuật ngữ (<em>Scam, Confidence, Phishing</em>) để 2 em nhại chuẩn → <em>tiết kiệm ~2 giờ</em>.</li>
+            </ul>
+          </div>
+          <div class="ai-split-box box-hs">
+            <strong style="color:var(--safe);font-size:0.95rem;">🧑‍🎓 BẮT BUỘC 2 HỌC SINH TỰ LÀM 100% (Để làm chủ &amp; thi Bảng D2)</strong>
+            <ul>
+              <li><strong>Tự tay cắt, bo góc, ép băng keo 20 thẻ tái chế &amp; chụp ảnh:</strong> Minh chứng trung thực của Hoạt động 4 (KH 132).</li>
+              <li><strong>Tự nạp dữ liệu, bấm Train trên ML4K &amp; tự chấm 30 câu Test Set:</strong> Hiểu tận gốc Ma trận <code>3×3</code> &amp; vì sao chọn ngưỡng <code>60%</code> để trả lời BGK.</li>
+              <li><strong>Tự kéo thả 100% khối lệnh Scratch 3.0:</strong> Phải thuộc tay <code>Broadcast</code>, <code>Lists</code>, <code>My Blocks</code>, <code>ham_KiemTraRong</code> vì <strong>Bảng D2 (16/01) thi ngắt mạng không ai làm hộ</strong>!</li>
+              <li><strong>Tự điều hành chơi thử với bạn &amp; tự thuyết trình ≤ 5 phút</strong> trước BGK.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khối Kho 4 Prompt Copy 1 Chạm cho Học Sinh dán AI -->
+      <div class="card no-print" id="ai-prompts-card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">📋 Kho 4 Prompt Mẫu cho Học Sinh (Copy dán AI → Chỉ việc in &amp; dùng!)</h2>
+            <p class="section-desc">Bấm <strong>Copy Prompt</strong> rồi dán vào Gemini / ChatGPT / Canva AI để xuất sẵn file in A4 (bấm <code>Ctrl+P</code>) hoặc hình nhân vật nạp vào Scratch 3.</p>
+          </div>
+          <span class="badge badge-primary">Copy 1 chạm • Chạy Offline</span>
+        </div>
+        <div class="grid-2" id="aiPromptsGrid"></div>
+      </div>
+
+      <div class="grid-2" id="turbowarp-sticker-row">
+        <div class="card" id="turbowarp-col">
+          <div class="card-header">
+            <div>
+              <h2 class="section-title">Đóng gói Offline &amp; Web App Điện thoại (TurboWarp)</h2>
+              <p class="section-desc">V1.0 (08/01): Xuất 1 file <code>.html</code> Offline • V2.0 (15/02): Cài làm <strong>Web App di động (PWA)</strong> trên cả iPhone &amp; Android.</p>
+            </div>
+            <a class="btn btn-sm" href="https://packager.turbowarp.org/" target="_blank" rel="noopener">Mở Packager</a>
+          </div>
+          <div class="check-list" id="turbowarpChecklist"></div>
+        </div>
+
+        <div class="card" id="sticker-col">
+          <div class="card-header no-print">
+            <div>
+              <h2 class="section-title">Mẫu Thẻ C01–C20 &amp; Tem "Test 30 giây"</h2>
+              <p class="section-desc">Minh họa trực quan 2 mặt thẻ bìa lịch (8×12 cm) &amp; tem dán hộp.</p>
+            </div>
+            <div class="action-btns">
+              <button type="button" class="btn btn-sm" id="btnCopySticker">Copy Tem</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnPrintSticker">In Tem 30s</button>
+            </div>
+          </div>
+          <div class="card-mockup-wrap no-print">
+            <div class="phys-card">
+              <div style="display:flex;justify-content:space-between;font-weight:800;color:#b45309;margin-bottom:0.25rem;">
+                <span>MẶT TRƯỚC • C01</span><span>8×12 cm</span>
+              </div>
+              <div style="font-weight:700;margin-bottom:0.2rem;">VN: "Trúng 5.000 Robux miễn phí! Bấm link đăng nhập ngay."</div>
+              <div style="color:#475569;font-size:0.75rem;">EN: "Won 5,000 free Robux! Click link &amp; log in now."</div>
+            </div>
+            <div class="phys-card phys-card-back">
+              <div style="font-size:1.5rem;">🛡️</div>
+              <div style="font-weight:800;font-size:0.82rem;">CHẨN ĐOÁN TIN NHẮN LỪA ĐẢO</div>
+              <div style="font-size:0.73rem;opacity:0.9;">THCS Lê Hồng Phong • Đà Nẵng</div>
+              <div style="font-size:0.7rem;margin-top:0.2rem;opacity:0.85;">Mặt sau • Bo tròn 4 góc an toàn</div>
+            </div>
+          </div>
+          <div class="sticker-box" id="quickTestStickerBox"></div>
+          <div class="qr-card-box">
+            <img src="assets/qr_tinnhiemmang.png" alt="Mã QR tra cứu website lừa đảo chính thống tinnhiemmang.vn" />
+            <div>
+              <strong style="color:var(--safe);font-size:0.88rem;">🔗 Mã QR Nắp Hộp — Tra cứu Web lừa đảo (Bộ Công an – Cục A05)</strong>
+              <p style="margin:0.2rem 0 0.3rem;font-size:0.8rem;">In dán mặt trong nắp hộp 20 thẻ để phụ huynh &amp; BGK quét bằng điện thoại kiểm tra link thật tại <code>tinnhiemmang.vn/website-lua-dao</code>.</p>
+              <a class="link-pill" href="https://tinnhiemmang.vn/website-lua-dao" target="_blank" rel="noopener">Mở cổng tra cứu ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="stem-form-card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Phiếu 5 Hoạt động &amp; Hồ sơ Thuyết minh STEM (Chuẩn KH 132/KH-THCSLHP)</h2>
+            <p class="section-desc no-print"><strong>Quy định KH 132:</strong> In đen trắng <strong>02 bản đóng tập bấm góc (KHÔNG cần in màu/bìa cứng)</strong>, đủ 4 mục + Bảng chi phí + Ảnh quá trình tự làm. Nộp 08/01 (Phòng Liên đội) &amp; chốt bản cuối 15/02.</p>
+          </div>
+          <div class="action-btns no-print">
+            <span class="badge badge-safe" id="stemSaveBadge">Đã đồng bộ cục bộ</span>
+            <button type="button" class="btn btn-sm" id="btnFillStemSample">Nạp khung gợi ý</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportStemTxt">Xuất file .TXT</button>
+            <button type="button" class="btn btn-safe btn-sm" id="btnPrintStemPdf">In / Xuất PDF</button>
+          </div>
+        </div>
+
+        <div class="form-grid-meta">
+          <div class="field-group">
+            <label for="metaHs1">Học sinh 1 (Dữ liệu AI, Tiếng Anh, Thuyết minh)</label>
+            <input type="text" id="metaHs1" placeholder="VD: Nguyễn Minh An - Lớp 8/1" />
+          </div>
+          <div class="field-group">
+            <label for="metaHs2">Học sinh 2 (Lập trình Scratch, Giao diện, Test)</label>
+            <input type="text" id="metaHs2" placeholder="VD: Trần Gia Bảo - Lớp 8/1 (không giới hạn cùng lớp)" />
+          </div>
+          <div class="field-group">
+            <label for="metaMentor">Giáo viên hướng dẫn</label>
+            <input type="text" id="metaMentor" placeholder="VD: Cô ... - Tổ Toán – Tin THCS Lê Hồng Phong" />
+          </div>
+          <div class="field-group">
+            <label for="metaSurveyCount">Số HS khảo sát Pre/Post-test (mục tiêu 60–80)</label>
+            <input type="text" id="metaSurveyCount" placeholder="VD: 72 học sinh (lớp 7/1 và 8/2)" />
+          </div>
+          <div class="field-group">
+            <label for="metaPreScore">Điểm TB Pre-test (/10)</label>
+            <input type="text" id="metaPreScore" placeholder="VD: 5.4 / 10" />
+          </div>
+          <div class="field-group">
+            <label for="metaPostScore">Điểm TB Post-test (/10)</label>
+            <input type="text" id="metaPostScore" placeholder="VD: 8.7 / 10" />
+          </div>
+        </div>
+
+        <div class="activity-box">
+          <label for="stemMaterials" style="display:block;font-weight:700;margin-bottom:0.25rem;">Danh mục Nguyên vật liệu &amp; Chi phí thực hiện (Bắt buộc theo KH 132 — 15% điểm Kinh tế &amp; Môi trường)</label>
+          <div class="activity-guide no-print">Ghi rõ vật liệu tái chế (bìa lịch, hộp giấy), phần mềm miễn phí và tổng chi phí thực hiện.</div>
+          <textarea id="stemMaterials" rows="5"></textarea>
+        </div>
+
+        <div id="stemActivitiesForm"></div>
+      </div>
+
+      <details class="clean-details no-print" id="prepost-details">
+        <summary>
+          <span>Phụ lục: Bộ 10 câu hỏi khảo sát Pre/Post-test nhận diện lừa đảo (dành cho 60–80 HS)</span>
+          <button type="button" class="btn btn-sm" id="btnExportPrePostTxt">Xuất bộ 10 câu .TXT</button>
+        </summary>
+        <div id="prePostList" style="margin-top: 0.85rem;"></div>
+      </details>
+    </section>
+
+    <!-- ==================== TAB 5: ĐẤU TRƯỜNG LUYỆN THI BẢNG D2 ==================== -->
+    <section id="tab-5" class="tab-panel" role="tabpanel">
+      <div class="timer-shell">
+        <div class="card-header" style="justify-content: center; margin-bottom: 0.25rem;">
+          <span class="badge badge-primary" id="d2StageBadge">Chặng 1 • 30 phút đầu (Thiết kế &amp; Dựng khung)</span>
+        </div>
+        <div class="timer-display" id="d2TimerDisplay">02:30:00</div>
+        <div class="stage-bar">
+          <div class="stage-seg active" id="seg1">Chặng 1: 30 phút đầu<br />Thiết kế &amp; Khung 4 màn</div>
+          <div class="stage-seg" id="seg2">Chặng 2: 90 phút giữa<br />Lập trình lõi &amp; Sáng tạo</div>
+          <div class="stage-seg" id="seg3">Chặng 3: 30 phút cuối<br />Kiểm thử biên &amp; Nộp bài</div>
+        </div>
+        <div class="stage-tip" id="d2StageTip"></div>
+        <div class="action-btns" style="justify-content: center; margin-bottom: 0.75rem;">
+          <button type="button" class="btn btn-primary" id="btnTimerStart">Bắt đầu 150 phút</button>
+          <button type="button" class="btn" id="btnTimerPause">Tạm dừng</button>
+          <button type="button" class="btn btn-danger-outline" id="btnTimerReset">Đặt lại 150p</button>
+          <button type="button" class="btn btn-sm" id="btnTimerSound">Âm báo: BẬT</button>
+        </div>
+        <div class="action-btns" style="justify-content: center;">
+          <span style="font-size: 0.8rem; color: var(--text-muted); align-self: center;">Chuyển nhanh để diễn tập:</span>
+          <button type="button" class="btn btn-sm" data-jump-sec="9000">150p (Chặng 1)</button>
+          <button type="button" class="btn btn-sm" data-jump-sec="7200">120p (Chặng 2)</button>
+          <button type="button" class="btn btn-sm" data-jump-sec="1800">30p (Chặng 3)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">3 Đề thi giả định Bảng D2 (150 phút ngắt mạng)</h2>
+            <p class="section-desc">Theo <strong>KH 6073/KH-UBND</strong>, chủ đề Bảng D2 mở trực tiếp tại phòng thi ngày <strong>16/01/2027</strong> (không công bố trước) — luyện 3 đề dưới đây tại Tuần 5 để áp khung Scratch 3 từ dự án STEM vào mọi đề thi.</p>
+          </div>
+          <span class="badge badge-neutral">KH 6073/KH-UBND (09/12/2026)</span>
+        </div>
+        <div class="filter-bar" id="examSelectorBar"></div>
+        <div id="examDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Bảng tự chấm 100 điểm theo 4 tiêu chí Kế hoạch 6073/KH-UBND</h2>
+            <p class="section-desc">Điểm chấm được lưu riêng cho từng Đề (<strong id="activeExamRubricLabel">Đề 1</strong>) vào <code>localStorage</code>. <em>(Trọng số 35–25–25–15 là khung tự chấm quy đổi từ 4 tiêu chí KH 6073 để HS phân bổ thời gian; thang điểm chính thức do Hội đồng Giám khảo quyết định).</em></p>
+          </div>
+          <div class="action-btns">
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportRubricTxt">Xuất phiếu chấm .TXT</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btnResetRubric">Đặt lại điểm đề này</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom: 0.75rem;">
+          <div class="kpi-box">
+            <div class="kpi-val" id="rubricTotalScore">0 / 100</div>
+            <div class="kpi-label">Tổng điểm tự chấm</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="rubricRankBadge">—</div>
+            <div class="kpi-label">Xếp loại dự kiến</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="rubricSub12">0/35 • 0/25</div>
+            <div class="kpi-label">Đúng hoàn thiện • Sáng tạo</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="rubricSub34">0/25 • 0/15</div>
+            <div class="kpi-label">Bài bản • Thẩm mĩ</div>
+          </div>
+        </div>
+
+        <div class="score-visual-bar" aria-label="Biểu đồ thanh 4 tiêu chí 100 điểm">
+          <div class="sv-seg sv-c1" id="svC1" style="width:0%"></div>
+          <div class="sv-seg sv-c2" id="svC2" style="width:0%"></div>
+          <div class="sv-seg sv-c3" id="svC3" style="width:0%"></div>
+          <div class="sv-seg sv-c4" id="svC4" style="width:0%"></div>
+        </div>
+
+        <div id="rubricContainer"></div>
+
+        <div class="field-group" style="margin-top: 0.75rem;">
+          <label for="rubricNotes">Nhật ký rút kinh nghiệm sau 150 phút (3 lỗi cần sửa trước ngày thi 16/01):</label>
+          <textarea id="rubricNotes" placeholder="VD: Quên chặn đầu vào rỗng ở ô tìm kiếm; Chặng 1 vẽ hình mất 45 phút nên lố 15 phút..."></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Công Cụ Chẩn Đoán Tin Nhắn Lừa Đảo</strong> — Trường THCS Lê Hồng Phong, P. Hải Châu, TP. Đà Nẵng • 100% HTML/CSS/JS thuần, chạy Offline mượt mà.</div>
+      <div>Dữ liệu lưu tự động trong trình duyệt (<code>localStorage</code>).</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
